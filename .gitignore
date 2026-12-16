@@ -1,7 +1,11 @@
-__pycache__/
-*.pyc
-.pytest_cache/
-shipments.json
 *.csv
-.env
+*.pyc
 .DS_Store
+.env
+.env.*
+.pytest_cache/
+.venv/
+__pycache__/
+dist/*.tmp
+node_modules/
+shipments.json
