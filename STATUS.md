@@ -6,11 +6,11 @@ A local-first Python CLI for tracking eBay and Amazon shipments, built for Asdal
 
 Features:
 - `add` — record a shipment: order, carrier, tracking number, ship date, delivery status
-- `list` — list all tracked shipments
-- `status` — show a tracking number's raw status plus an offline classification (delivered, in_transit, pending, exception, unknown)
+- `list` — show every tracked shipment
+- `status` — look up one tracking number and see its raw status plus an offline category (delivered, in_transit, pending, exception, unknown)
 - `export` — write all shipments to a CSV file
 - Local JSON storage (`shipments.json` by default), no API keys, no accounts, no network
-- Offline status logic covered by pytest tests
+- Offline status classification covered by pytest tests
 - MIT License, copyright Asdale Dynamics, LLC
 
 Files:
@@ -21,10 +21,11 @@ Files:
 - `shipping_tracker/status.py` — offline status classification logic
 - `shipping_tracker/storage.py` — local JSON read/write
 - `tests/test_status.py` — 7 pytest tests for status logic
-- `README.md` — usage with copy-paste commands, credit to Asdale Dynamics, LLC
+- `README.md` — beginner-friendly usage with copy-paste commands, credit to Asdale Dynamics, LLC
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - `idea.md` — idea record with VERDICT: BUILD
 - `STATUS.md` — this file
+- `.gitignore` — ignores caches, storage file, CSVs
 
 ## How to run
 
@@ -36,14 +37,14 @@ python3 -m shipping_tracker list
 python3 -m shipping_tracker status --tracking 1Z9999999999999999
 python3 -m shipping_tracker export --output shipments.csv
 
-# Run tests
+# Run tests (fully offline)
 python3 -m pytest
 ```
 
 ## Verification results
 
 - `python3 -m pytest`: 7 passed (all status logic tests, fully offline)
-- CLI end-to-end verified: add two shipments, list, status lookup, CSV export all produce correct output
+- CLI end-to-end verified: add two shipments, list, status lookup, and CSV export all produce correct output
 - `shipments.csv` contains the expected header and rows
 
 ## Known gaps

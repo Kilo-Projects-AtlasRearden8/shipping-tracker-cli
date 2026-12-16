@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
-_DELIVERED = {
+_DELIVERED = (
     "delivered",
     "delivery complete",
     "delivered to mailbox",
     "delivered to front door",
     "delivered to porch",
-}
+)
 
-_IN_TRANSIT = {
+_IN_TRANSIT = (
     "in transit",
     "transit",
     "out for delivery",
@@ -19,24 +19,35 @@ _IN_TRANSIT = {
     "accepted",
     "picked up",
     "out-for-delivery",
-}
+)
 
-_PENDING = {
+_PENDING = (
     "pending",
     "pre-shipment",
     "label created",
     "shipment info received",
     "label printed",
-}
+)
 
-_EXCEPTION = {
+_EXCEPTION = (
     "exception",
     "delay",
     "delivery delay",
     "failure",
     "address issue",
     "undeliverable",
-}
+)
+
+_CATEGORIES = (
+    ("delivered", _DELIVERED),
+    ("in_transit", _IN_TRANSIT),
+    ("pending", _PENDING),
+    ("exception", _EXCEPTION),
+)
+
+
+def _matches(value: str, terms: tuple[str, ...]) -> bool:
+    return any(term in value for term in terms)
 
 
 def classify(status: str) -> str:
@@ -48,14 +59,9 @@ def classify(status: str) -> str:
     value = (status or "").strip().lower()
     if not value:
         return "unknown"
-    if value in _DELIVERED or any(word in value for word in _DELIVERED):
-        return "delivered"
-    if any(word in value for word in _IN_TRANSIT):
-        return "in_transit"
-    if any(word in value for word in _PENDING):
-        return "pending"
-    if any(word in value for word in _EXCEPTION):
-        return "exception"
+    for category, terms in _CATEGORIES:
+        if _matches(value, terms):
+            return category
     return "unknown"
 
 
